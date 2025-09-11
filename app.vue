@@ -1,7 +1,7 @@
 <template>
-  <div>
+  <div class="min-h-screen bg-gray-50 flex items-center justify-center">
     <!-- <NuxtRouteAnnouncer />
     <NuxtWelcome /> -->
-    <h1 class="text-3xl font-bold underline text-blue-600">Hello world!</h1>
+    <ApiForm />
   </div>
 </template>
