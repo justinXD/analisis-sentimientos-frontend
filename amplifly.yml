@@ -13,6 +13,7 @@ frontend:
         - corepack enable
         - npm ci
         - npm install -g npm@latest
+        - npm install sqlite3
     build:
       commands:
         - npm run build
