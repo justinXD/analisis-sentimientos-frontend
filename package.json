@@ -9,6 +9,10 @@
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare"
   },
+  "engines": {
+    "node": "22.x",
+    "npm": ">=10.8.2"
+  },
   "dependencies": {
     "@aws-amplify/cli": "^14.0.0",
     "@nuxt/content": "^3.6.3",
