@@ -11,8 +11,8 @@ frontend:
         - nvm install 22
         - nvm use 22
         - corepack enable
-        - npm install -g npm@latest
         - npm ci
+        - npm install -g npm@latest
     build:
       commands:
         - npm run build
