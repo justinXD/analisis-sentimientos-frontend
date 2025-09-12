@@ -22,7 +22,6 @@
     <!-- Botón -->
     <button
       @click="handleSubmit"
-      :disabled="validPayload"
       class="w-full bg-blue-600 hover:bg-blue-700 cursor-pointer text-white font-semibold py-2 px-4 rounded-lg transition :diabled:opacity-50 :disabled:cursor-not-allowed"
     >
       Enviar Request
@@ -75,24 +74,26 @@ const responsePayload = ref<props>({
 const { callLLM } = useLLMApi()
 
 async function handleSubmit() {
-    if (!input.value.trim()) return
     const payload: requestSchema = {
         "Indificador": indicadorSeleccionado.value,
         "Respuesta": input.value
     }
     validPayload.value = validateRequestSchema(payload)
-    if(!validPayload.value) {
-        responsePayload.value.errorMessage = 'Error: Debes seleccionar un indicador y escribir una respuesta.'
-        return
+  if (!validPayload.value) {
+      responsePayload.value.errorMessage = 'Error: Debes seleccionar un indicador y escribir una respuesta.'
+      responsePayload.value.hasError = true
+      return
     }
     responsePayload.value.isLoading = true
+    responsePayload.value.errorMessage = ""
+    responsePayload.value.hasError = false
     // estructura que espera el backend
     
   try {
     const llmResponse: llmResponse | null = await callLLM(JSON.stringify(payload))
-    console.log("llmResponse: ", llmResponse)
-    console.log("typeof llmResponse: ", typeof llmResponse)
-    if (llmResponse && llmResponse.body) {
+    // console.log("llmResponse: ", llmResponse)
+    // console.log("typeof llmResponse: ", typeof llmResponse)
+    if (llmResponse && llmResponse.body && llmResponse.statusCode === 200) {
         const bodyResponse: llmBodyResponse | props = JSON.parse(llmResponse.body)
         responsePayload.value.Indificador = bodyResponse.Indificador
         responsePayload.value.sentimientos = bodyResponse.sentimientos
@@ -100,7 +101,15 @@ async function handleSubmit() {
         responsePayload.value.Respuesta = bodyResponse.Respuesta
         responsePayload.value.sentimientoGeneral = bodyResponse.sentimientoGeneral
         responsePayload.value.isLoading = false
-    } else {
+        responsePayload.value.hasError = false
+        responsePayload.value.errorMessage = ""
+    }
+    else if(llmResponse && llmResponse.statusCode != 200) {
+        responsePayload.value.errorMessage = "Error: API did not return a valid response"
+        responsePayload.value.hasError = true
+        responsePayload.value.isLoading = false
+    }
+    else {
         responsePayload.value.errorMessage = 'Error: No se recibió respuesta válida del servidor.'
         responsePayload.value.hasError = true
         responsePayload.value.isLoading = false
