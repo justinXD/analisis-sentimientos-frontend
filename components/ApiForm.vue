@@ -14,7 +14,7 @@
     <!-- Textarea -->
     <textarea
       v-model="input"
-      placeholder="Escribe tu request aquí..."
+      placeholder="Escribe tu respuesta aquí..."
       class="w-full border border-gray-300 rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
       rows="5"
     ></textarea>
@@ -24,7 +24,7 @@
       @click="handleSubmit"
       class="w-full bg-blue-600 hover:bg-blue-700 cursor-pointer text-white font-semibold py-2 px-4 rounded-lg transition :diabled:opacity-50 :disabled:cursor-not-allowed"
     >
-      Enviar Request
+      Enviar respuesta
     </button>
 
     <!-- Respuesta -->
